@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cue Stack: a show control sequencer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Cue Stack</h1>
+    <p>A show control sequencer. Cues fade lights and trigger effects on a 512-channel DMX universe, and safety interlocks win over the show every time.</p>
+  </header>
+  <main>
+    <div class="grid2">
+      <section class="card stage" aria-labelledby="stage-title">
+        <h2 id="stage-title">Stage preview</h2>
+        <svg id="stage" viewBox="0 0 600 260" role="img" aria-label="Stage preview with a moon, two lanterns, fog and a fountain">
+          <circle id="moon" cx="520" cy="60" r="34" fill="#f4efe6" opacity="0"></circle>
+          <g id="fountainJets" stroke="#9fdcff" stroke-width="5" stroke-linecap="round" fill="none">
+            <path id="jet1" d="M270 230 Q 280 230 290 230"></path>
+            <path id="jet2" d="M300 230 Q 300 230 300 230"></path>
+            <path id="jet3" d="M310 230 Q 320 230 330 230"></path>
+          </g>
+          <rect x="220" y="228" width="160" height="14" rx="7" fill="#2c3568"></rect>
+          <line x1="110" y1="240" x2="110" y2="150" stroke="#47508a" stroke-width="4"></line>
+          <line x1="490" y1="240" x2="490" y2="150" stroke="#47508a" stroke-width="4"></line>
+          <circle id="lanternLeft" cx="110" cy="135" r="22" fill="#000"></circle>
+          <circle id="lanternRight" cx="490" cy="135" r="22" fill="#000"></circle>
+          <ellipse id="fog" cx="300" cy="235" rx="300" ry="40" fill="#cfd6ff" opacity="0"></ellipse>
+          <text id="stageNote" x="300" y="40" text-anchor="middle" fill="#ff8a97" font-size="18"></text>
+        </svg>
+      </section>
+      <section class="card transport" aria-labelledby="transport-title">
+        <h2 id="transport-title">Transport</h2>
+        <div class="row">
+          <output id="timecode" class="tc mono">00:00:00:00</output>
+          <button id="play" type="button">Play</button>
+          <button id="toStart" type="button" class="ghost">Back to start</button>
+        </div>
+        <div class="row">
+          <label for="scrub" class="muted">Scrub</label>
+          <input id="scrub" type="range" min="0" max="0" value="0" step="1">
+        </div>
+        <div class="row">
+          <label><input id="zoneClear" type="checkbox" checked> Guest zone clear (effects allowed)</label>
+        </div>
+        <div class="row">
+          <button id="estop" type="button" class="estop">E-STOP</button>
+          <button id="reset" type="button" class="ghost" disabled>Reset show stop</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <section class="card" aria-labelledby="cues-title">
+      <h2 id="cues-title">Cue list</h2>
+      <table>
+        <thead><tr><th scope="col">Cue</th><th scope="col">Time</th><th scope="col">What happens</th><th scope="col">Fixture</th><th scope="col">Fade</th></tr></thead>
+        <tbody id="cueRows"></tbody>
+      </table>
+    </section>
+    <section class="card" aria-labelledby="dmx-title">
+      <h2 id="dmx-title">DMX output (channels in use)</h2>
+      <div id="dmx" class="dmx"></div>
+    </section>
+    <section class="card" aria-labelledby="file-title">
+      <h2 id="file-title">Show file</h2>
+      <div class="row">
+        <label>Load a show (.json) <input id="file" type="file" accept="application/json,.json"></label>
+        <button id="export" type="button" class="ghost">Export frames for Art-Net</button>
+      </div>
+      <p id="showName" class="muted"></p>
+      <ul id="problems" class="problems"></ul>
+    </section>
+  </main>
+  <footer class="note">Original sample show. Runs offline in the browser; nothing is sent anywhere. The Art-Net player in <span class="mono">artnet/</span> sends the exported frames to real lights.</footer>
+  <script src="show.js"></script>
+  <script src="examples/sample.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

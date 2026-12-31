@@ -1,0 +1,9 @@
+{
+  "name": "cue-stack",
+  "version": "1.0.0",
+  "description": "Show control for a small themed scene: timed cues for lights, fog and water, with safety interlocks.",
+  "author": "Rocío García",
+  "private": true,
+  "scripts": { "test": "node --test tests/*.test.js" },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}
